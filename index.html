@@ -11,6 +11,50 @@
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body>
+    <header class="typeracer-header w-100 text-center py-4">
+      <h1 class="typeracer-title text-white mb-3">TypeRacer</h1>
+      <a href="#instructions" class="btn btn-light">Instructions</a>
+    </header>
+
+    <main class="container mt-5">
+      <div class="row">
+        <section class="col-md-8">
+          <div class="input-group mb-3">
+            <label class="input-group-text" for="difficulty-select">Select Difficulty</label>
+            <select class="form-select" id="difficulty-select">
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+          <p id="test-instructions">Test your typing speed by typing the text shown below:</p>
+          <div id="sample-text" class="border rounded p-3 mb-3">
+            The cat sat on the mat.
+          </div>
+          <textarea
+            class="form-control mb-3"
+            id="typing-input"
+            rows="5"
+            placeholder="Click the start button to begin the test"
+          ></textarea>
+          <div class="d-flex justify-content-center gap-2">
+            <button class="btn btn-lg action-button" id="start-button" type="button">Start</button>
+            <button class="btn btn-lg action-button" id="stop-button" type="button">Stop</button>
+            <button class="btn btn-lg action-button" id="retry-button" type="button">Retry</button>
+          </div>
+        </section>
+        <aside class="col-md-4">
+          <div class="card results-card text-center rounded-4">
+            <div class="card-body">
+              <h2 class="card-title">Results</h2>
+              <p class="mb-1">Level: <span id="result-level">Easy</span></p>
+              <p class="mb-1">Time: <span id="result-time">0s</span></p>
+              <p class="mb-0">WPM: <span id="result-wpm">0</span></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
 
     <!-- Font Awesome Kit -->
     <script src="https://kit.fontawesome.com/a1428b703b.js" crossorigin="anonymous"></script>

@@ -4,3 +4,28 @@
 body {
     font-family: 'Nunito', sans-serif;
 }
+
+.typeracer-header {
+    background-color: #ff8400;
+}
+
+.typeracer-title {
+    font-family: 'Alegreya', serif;
+}
+
+.action-button {
+    background-color: #fff;
+    border: 2px solid #ff8400;
+    color: #212529;
+}
+
+.action-button:hover,
+.action-button:focus-visible {
+    background-color: #fff;
+    border-color: #ff8400;
+    color: #212529;
+}
+
+.results-card {
+    box-shadow: 0 0.25rem 1rem rgba(255, 132, 0, 0.2);
+}
