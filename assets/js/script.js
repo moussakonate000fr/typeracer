@@ -18,10 +18,25 @@ const sampleTexts = {
 
 const difficultySelect = document.getElementById("difficulty-select");
 const sampleText = document.getElementById("sample-text");
+const startButton = document.getElementById("start-button");
+const stopButton = document.getElementById("stop-button");
+const retryButton = document.getElementById("retry-button");
+const typingInput = document.getElementById("typing-input");
+const resultTime = document.getElementById("result-time");
 
-if (!difficultySelect || !sampleText) {
-  throw new Error("The difficulty selector or sample text element is missing.");
+if (
+  !difficultySelect ||
+  !sampleText ||
+  !startButton ||
+  !stopButton ||
+  !retryButton ||
+  !typingInput ||
+  !resultTime
+) {
+  throw new Error("One or more typing test elements are missing.");
 }
+
+let testStartTime = null;
 
 function displayRandomSample() {
   const options = sampleTexts[difficultySelect.value];
@@ -34,5 +49,38 @@ function displayRandomSample() {
   sampleText.textContent = options[randomIndex];
 }
 
+function startTest() {
+  typingInput.value = "";
+  typingInput.disabled = false;
+  testStartTime = performance.now();
+  startButton.disabled = true;
+  stopButton.disabled = false;
+}
+
+function stopTest() {
+  if (testStartTime === null) {
+    return;
+  }
+
+  const elapsedTimeSeconds = (performance.now() - testStartTime) / 1000;
+  resultTime.textContent = `${elapsedTimeSeconds.toFixed(2)}s`;
+  testStartTime = null;
+  typingInput.disabled = true;
+  stopButton.disabled = true;
+}
+
+function retryTest() {
+  testStartTime = null;
+  resultTime.textContent = "0.00s";
+  startButton.disabled = false;
+  stopButton.disabled = true;
+  typingInput.disabled = true;
+}
+
 difficultySelect.addEventListener("change", displayRandomSample);
+startButton.addEventListener("click", startTest);
+stopButton.addEventListener("click", stopTest);
+retryButton.addEventListener("click", retryTest);
+stopButton.disabled = true;
+typingInput.disabled = true;
 displayRandomSample();
