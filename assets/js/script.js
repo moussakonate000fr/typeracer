@@ -51,6 +51,33 @@ function displayRandomSample() {
 
   const randomIndex = Math.floor(Math.random() * options.length);
   sampleText.textContent = options[randomIndex];
+  highlightTypedWords();
+}
+
+function highlightTypedWords() {
+  const sampleWords = sampleText.textContent.trim().split(/\s+/);
+  const typedText = typingInput.value.trim();
+  const typedWords = typedText ? typedText.split(/\s+/) : [];
+  const highlightedText = document.createDocumentFragment();
+
+  sampleWords.forEach((word, index) => {
+    const wordElement = document.createElement("span");
+    wordElement.textContent = word;
+
+    if (index < typedWords.length) {
+      wordElement.classList.add(
+        typedWords[index] === word ? "correct-word" : "incorrect-word",
+      );
+    }
+
+    highlightedText.appendChild(wordElement);
+
+    if (index < sampleWords.length - 1) {
+      highlightedText.appendChild(document.createTextNode(" "));
+    }
+  });
+
+  sampleText.replaceChildren(highlightedText);
 }
 
 function calculateWpm(elapsedTimeSeconds) {
@@ -76,6 +103,7 @@ function displayResults(elapsedTimeSeconds) {
 
 function startTest() {
   typingInput.value = "";
+  highlightTypedWords();
   typingInput.disabled = false;
   testStartTime = performance.now();
   startButton.disabled = true;
@@ -104,6 +132,7 @@ function retryTest() {
 }
 
 difficultySelect.addEventListener("change", displayRandomSample);
+typingInput.addEventListener("input", highlightTypedWords);
 startButton.addEventListener("click", startTest);
 stopButton.addEventListener("click", stopTest);
 retryButton.addEventListener("click", retryTest);

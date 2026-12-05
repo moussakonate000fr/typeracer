@@ -29,3 +29,11 @@ body {
 .results-card {
     box-shadow: 0 0.25rem 1rem rgba(255, 132, 0, 0.2);
 }
+
+.correct-word {
+    color: #0d6efd;
+}
+
+.incorrect-word {
+    color: #dc3545;
+}
