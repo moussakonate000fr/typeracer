@@ -13,8 +13,53 @@
   <body>
     <header class="typeracer-header w-100 text-center py-4">
       <h1 class="typeracer-title text-white mb-3">TypeRacer</h1>
-      <a href="#instructions" class="btn btn-light">Instructions</a>
+      <button
+        class="btn btn-light"
+        type="button"
+        data-bs-toggle="modal"
+        data-bs-target="#instructions-modal"
+      >
+        <i class="fa-solid fa-circle-info me-2" aria-hidden="true"></i>Instructions
+      </button>
     </header>
+
+    <div
+      class="modal fade"
+      id="instructions-modal"
+      tabindex="-1"
+      aria-labelledby="instructions-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="instructions-modal-title">Instructions</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Welcome to the TypeRacer typing test! Here's how it works:</p>
+            <ol>
+              <li>Choose a difficulty level from the dropdown menu.</li>
+              <li>The test will start as soon as you begin typing.</li>
+              <li>Press the "Enter" key to stop the test.</li>
+              <li>Your results will be displayed in the Results area.</li>
+              <li>You can retry the test by clicking the "Retry" button.</li>
+            </ol>
+            <p>Good luck and have fun!</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <main class="container mt-5">
       <div class="row">
@@ -55,6 +100,7 @@
 
     <!-- Font Awesome Kit -->
     <script src="https://kit.fontawesome.com/a1428b703b.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/script.js"></script>
   </body>
 </html>
