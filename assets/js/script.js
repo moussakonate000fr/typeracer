@@ -18,7 +18,6 @@ const sampleTexts = {
 
 const difficultySelect = document.getElementById("difficulty-select");
 const sampleText = document.getElementById("sample-text");
-const startButton = document.getElementById("start-button");
 const stopButton = document.getElementById("stop-button");
 const retryButton = document.getElementById("retry-button");
 const typingInput = document.getElementById("typing-input");
@@ -29,7 +28,6 @@ const resultLevel = document.getElementById("result-level");
 if (
   !difficultySelect ||
   !sampleText ||
-  !startButton ||
   !stopButton ||
   !retryButton ||
   !typingInput ||
@@ -102,12 +100,16 @@ function displayResults(elapsedTimeSeconds) {
 }
 
 function startTest() {
-  typingInput.value = "";
-  highlightTypedWords();
-  typingInput.disabled = false;
   testStartTime = performance.now();
-  startButton.disabled = true;
   stopButton.disabled = false;
+}
+
+function handleTypingInput() {
+  if (testStartTime === null) {
+    startTest();
+  }
+
+  highlightTypedWords();
 }
 
 function stopTest() {
@@ -125,17 +127,16 @@ function stopTest() {
 
 function retryTest() {
   testStartTime = null;
+  typingInput.value = "";
+  typingInput.disabled = false;
+  highlightTypedWords();
   resultTime.textContent = "0.00s";
-  startButton.disabled = false;
   stopButton.disabled = true;
-  typingInput.disabled = true;
 }
 
 difficultySelect.addEventListener("change", displayRandomSample);
-typingInput.addEventListener("input", highlightTypedWords);
-startButton.addEventListener("click", startTest);
+typingInput.addEventListener("input", handleTypingInput);
 stopButton.addEventListener("click", stopTest);
 retryButton.addEventListener("click", retryTest);
 stopButton.disabled = true;
-typingInput.disabled = true;
 displayRandomSample();
