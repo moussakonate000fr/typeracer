@@ -23,6 +23,8 @@ const stopButton = document.getElementById("stop-button");
 const retryButton = document.getElementById("retry-button");
 const typingInput = document.getElementById("typing-input");
 const resultTime = document.getElementById("result-time");
+const resultWpm = document.getElementById("result-wpm");
+const resultLevel = document.getElementById("result-level");
 
 if (
   !difficultySelect ||
@@ -31,7 +33,9 @@ if (
   !stopButton ||
   !retryButton ||
   !typingInput ||
-  !resultTime
+  !resultTime ||
+  !resultWpm ||
+  !resultLevel
 ) {
   throw new Error("One or more typing test elements are missing.");
 }
@@ -49,6 +53,27 @@ function displayRandomSample() {
   sampleText.textContent = options[randomIndex];
 }
 
+function calculateWpm(elapsedTimeSeconds) {
+  if (elapsedTimeSeconds <= 0) {
+    return 0;
+  }
+
+  const sampleWords = sampleText.textContent.trim().split(/\s+/);
+  const typedWords = typingInput.value.trim().split(/\s+/);
+  const correctWordCount = typedWords.reduce(
+    (count, word, index) => count + (word === sampleWords[index] ? 1 : 0),
+    0,
+  );
+
+  return Math.round(correctWordCount / (elapsedTimeSeconds / 60));
+}
+
+function displayResults(elapsedTimeSeconds) {
+  resultWpm.textContent = String(calculateWpm(elapsedTimeSeconds));
+  resultLevel.textContent =
+    difficultySelect.options[difficultySelect.selectedIndex].text;
+}
+
 function startTest() {
   typingInput.value = "";
   typingInput.disabled = false;
@@ -64,6 +89,7 @@ function stopTest() {
 
   const elapsedTimeSeconds = (performance.now() - testStartTime) / 1000;
   resultTime.textContent = `${elapsedTimeSeconds.toFixed(2)}s`;
+  displayResults(elapsedTimeSeconds);
   testStartTime = null;
   typingInput.disabled = true;
   stopButton.disabled = true;
