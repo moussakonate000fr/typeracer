@@ -126,18 +126,22 @@ function stopTest() {
   displayResults(elapsedTimeSeconds);
   testStartTime = null;
   typingInput.disabled = true;
+  retryButton.disabled = false;
 }
 
 function retryTest() {
   testStartTime = null;
   typingInput.value = "";
   typingInput.disabled = false;
-  highlightTypedWords();
-  resultTime.textContent = "0.00s";
+  displayRandomSample();
+  resultTime.textContent = "0s";
+  resultWpm.textContent = "0";
+  retryButton.disabled = true;
 }
 
 difficultySelect.addEventListener("change", displayRandomSample);
 typingInput.addEventListener("input", handleTypingInput);
 typingInput.addEventListener("keydown", handleTypingKeydown);
 retryButton.addEventListener("click", retryTest);
+retryButton.disabled = true;
 displayRandomSample();
